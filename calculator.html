@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Calculator | Let's Budget</title>
+<meta name="description" content="Free budget calculator: take-home pay, where your money goes, and how much you could save.">
+<style>
+:root{--navy:#0f1d33;--green:#0b7a52;--gold:#f5b700;--bg:#f4f6f8;--card:#fff;--line:#d5dbe3;--mute:#52607a;--soft:#e4f2ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.5px;text-decoration:none;color:var(--navy)}
+.brand span{color:var(--green)}
+.sub{font-weight:600;color:var(--mute);font-size:20px}
+.note{color:var(--mute);font-size:14px;max-width:340px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.step{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--mute)}
+h2{margin:2px 0 10px;font-size:26px;letter-spacing:-.5px}
+.badge{display:inline-block;background:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;vertical-align:middle;margin-left:8px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8e9ab0;border-radius:8px;background:#fff;color:var(--navy)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #8fd3b4;outline-offset:1px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 44px;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.row.s{grid-template-columns:2fr 1fr 1fr 44px}
+.x{padding:10px 0;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:18px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:1.5px solid var(--green);background:#fff;color:#0b5b3d;cursor:pointer}
+.btn.fill{background:var(--green);color:#fff}
+.help{color:var(--mute);font-size:14px;margin:6px 0 10px}
+.big{font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.1}
+.line{display:flex;justify-content:space-between;font:14px ui-monospace,Menlo,monospace;padding:3px 0}
+.line.tot{border-top:2px solid var(--navy);margin-top:8px;padding-top:8px;font-weight:700;font-size:16px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#cdd5df;margin:12px 0}
+.bar i{display:block;height:100%}
+.leg{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.pill{display:inline-block;background:var(--soft);color:#0b5b3d;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin:8px 0 14px}
+.pill.neg{background:#fde7e7;color:#8a1c1c}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute)}
+.found{background:var(--soft);border-radius:10px;padding:16px 18px}
+footer{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:680px){
+ .grid3{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr 1fr;}
+ .row .x{grid-column:2;justify-self:end;width:44px}
+ .row.s{grid-template-columns:1fr 1fr}
+ .big{font-size:42px}
+}
+@media(max-width:420px){.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><a class="brand" href="index.html">Let’s Budget<span>.</span></a> <span class="sub">Budget calculator</span></div>
+ <div>
+  <p class="note">Estimates for planning. Tax figures use 2026 federal rules and a simple state estimate. Nothing you type leaves your device.</p>
+  <button class="btn" id="clear" type="button">Clear sample numbers</button>
+ </div>
+</header>
+
+<section class="card">
+ <div class="step">STEP 1</div>
+ <h2>Your paycheck <span class="badge" id="badge">Sample numbers, replace with yours</span></h2>
+ <div class="grid3">
+  <div><label for="salary">Yearly salary before taxes</label><input id="salary" type="number" min="0" inputmode="decimal" value="72000"></div>
+  <div><label for="freq">How often you are paid</label>
+   <select id="freq"><option value="weekly">Every week</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Once a month</option></select></div>
+  <div><label for="status">Tax filing status</label>
+   <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+  <div><label for="stateRate">State income tax level</label>
+   <select id="stateRate"><option value="0">None (0%)</option><option value="3">Low (about 3%)</option><option value="4.5" selected>Medium (about 4.5%)</option><option value="6">High (about 6%)</option><option value="9">Very high (about 9%)</option></select></div>
+  <div><label for="retPct">Retirement plan contribution (% of salary)</label><select id="retPct"></select></div>
+  <div><label for="health">Health insurance cost per month</label><input id="health" type="number" min="0" inputmode="decimal" value="180"></div>
+ </div>
+ <p class="help">Retirement and health insurance come out before income tax, so they lower your tax bill. Child credits, extra deductions and local taxes are not included.</p>
+</section>
+
+<section class="card">
+ <div class="step">STEP 2</div>
+ <h2>Fixed bills</h2>
+ <p class="help">Enter what you pay now. In “Could be”, enter the amount you could pay after switching plans or cancelling. Leave it blank if nothing changes.</p>
+ <div id="fixed"></div>
+ <button class="btn" id="addFixed" type="button">Add a bill</button>
+</section>
+
+<section class="card">
+ <div class="step">STEP 3</div>
+ <h2>Everyday spending</h2>
+ <p class="help">Use your bank and card statements for real averages. In “Could be”, enter a realistic goal for that category.</p>
+ <div id="variable"></div>
+ <button class="btn" id="addVar" type="button">Add a category</button>
+</section>
+
+<section class="card">
+ <div class="step">STEP 4</div>
+ <h2>Savings you set aside</h2>
+ <p class="help">Money you move into savings on your own. Your retirement contribution from step 1 is counted automatically.</p>
+ <div id="savings"></div>
+ <button class="btn" id="addSave" type="button">Add a savings goal</button>
+</section>
+
+<section class="card">
+ <div class="step">TAKE-HOME PAY</div>
+ <div class="big" id="perCheck">$0</div>
+ <div class="help" id="perCheckLbl">per paycheck</div>
+ <div id="breakdown"></div>
+</section>
+
+<section class="card">
+ <div class="step">WHERE YOUR INCOME GOES</div>
+ <div class="bar" id="bar"></div>
+ <div id="legend"></div>
+ <div class="pill" id="surplus"></div>
+ <label for="guide">Compare to a guideline</label>
+ <select id="guide">
+  <option value="50,30,20">50 / 30 / 20 (balanced)</option>
+  <option value="60,20,20">60 / 20 / 20 (higher living costs)</option>
+  <option value="70,20,10">70 / 20 / 10 (tight budget)</option>
+  <option value="50,20,30">50 / 20 / 30 (savings focus)</option>
+ </select>
+ <table><thead><tr><th>Share of income</th><th>You</th><th>Guide</th><th>Gap</th></tr></thead><tbody id="gap"></tbody></table>
+ <p class="help">Income here means pay after taxes, before retirement and health insurance. Needs include health insurance.</p>
+</section>
+
+<section class="card">
+ <div class="step">SAVINGS FOUND</div>
+ <div class="found">
+  <div class="line"><b>Per year</b><b id="fy">$0</b></div>
+  <div class="line"><span>Per month</span><span id="fm">$0</span></div>
+  <div class="line"><span>Session fee</span><span id="fee">$200</span></div>
+  <div class="line tot"><span>Net in year one</span><span id="net">$0</span></div>
+ </div>
+ <p><b id="payback"></b></p>
+ <div class="help">Biggest savings</div>
+ <ol id="top"></ol>
+ <button class="btn fill" id="copy" type="button">Copy summary</button>
+ <span class="help" id="copied" style="margin-left:10px"></span>
+</section>
+<footer>Educational budgeting help. Not financial, tax or legal advice. Savings vary by person. © 2026 Let’s Budget</footer>
+</div>
+<script src="calc.js"></script>
+<script>
+var FIXED=['Rent or mortgage','Utilities','Internet','Cell phone','Car insurance','Other insurance','Loan or debt payment','Childcare','Streaming and subscriptions','Gym or classes','Martial arts or sports','Home maintenance and repairs','Car maintenance','Car replacement fund','Education and tuition','Other fixed bill'];
+var VARS=['Groceries','Gas and transit','Tolls and E-ZPass','Dining out','Shopping and clothes','Entertainment','Dates and social','Travel','Medical and pharmacy','Pets','Personal care','Laundry','Haircuts','Gifts and donations','Unplanned and miscellaneous','Other spending'];
+var GOALS=['Emergency fund','Extra debt payment','Home fund','Vacation fund','Education fund','Other savings'];
+var PERS=[['month','Month'],['week','Week'],['biweek','2 weeks'],['quarter','Quarter'],['year','Year']];
+var S={
+ fixed:[['Rent or mortgage',1500,'month',''],['Utilities',160,'month',130],['Internet',80,'month',55],['Cell phone',95,'month',40],['Car insurance',165,'month',120],['Streaming and subscriptions',62,'month',25],['Gym or classes',45,'month',0]].map(mk),
+ variable:[['Groceries',520,'month',450],['Gas and transit',160,'month',140],['Dining out',340,'month',200],['Shopping and clothes',220,'month',120],['Entertainment',120,'month',80]].map(mk),
+ savings:[{goal:'Emergency fund',now:150,per:'month'}]
+};
+function mk(a){return{cat:a[0],now:a[1],per:a[2],could:a[3]}}
+var $=function(id){return document.getElementById(id)};
+function usd(n){var s=Math.round(Math.abs(n)).toLocaleString('en-US');return (n<0&&Math.round(n)!==0?'-$':'$')+s}
+function opts(list,sel,pair){return list.map(function(o){var v=pair?o[0]:o,t=pair?o[1]:o;return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+t+'</option>'}).join('')}
+function rowHtml(list,i,r,cats){
+ return '<div class="row"><div><label>Category</label><select data-l="'+list+'" data-i="'+i+'" data-k="cat">'+opts(cats,r.cat)+'</select></div>'+
+ '<div><label>Now pay</label><input type="number" min="0" inputmode="decimal" placeholder="$" data-l="'+list+'" data-i="'+i+'" data-k="now" value="'+r.now+'"></div>'+
+ '<div><label>How often</label><select data-l="'+list+'" data-i="'+i+'" data-k="per">'+opts(PERS,r.per,true)+'</select></div>'+
+ '<div><label>Could be</label><input type="number" min="0" inputmode="decimal" placeholder="Same" data-l="'+list+'" data-i="'+i+'" data-k="could" value="'+r.could+'"></div>'+
+ '<button class="x" type="button" aria-label="Remove" data-rm="'+list+'" data-i="'+i+'">×</button></div>';
+}
+function render(){
+ $('fixed').innerHTML=S.fixed.map(function(r,i){return rowHtml('fixed',i,r,FIXED)}).join('');
+ $('variable').innerHTML=S.variable.map(function(r,i){return rowHtml('variable',i,r,VARS)}).join('');
+ $('savings').innerHTML=S.savings.map(function(r,i){
+  return '<div class="row s"><div><label>Goal</label><select data-l="savings" data-i="'+i+'" data-k="goal">'+opts(GOALS,r.goal)+'</select></div>'+
+  '<div><label>Now pay</label><input type="number" min="0" inputmode="decimal" placeholder="$" data-l="savings" data-i="'+i+'" data-k="now" value="'+r.now+'"></div>'+
+  '<div><label>How often</label><select data-l="savings" data-i="'+i+'" data-k="per">'+opts(PERS,r.per,true)+'</select></div>'+
+  '<button class="x" type="button" aria-label="Remove" data-rm="savings" data-i="'+i+'">×</button></div>'}).join('');
+ calc();
+}
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.l){S[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;$('badge').style.display='none'}
+ if(t.closest&&t.closest('.card'))calc();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.rm){S[t.dataset.rm].splice(+t.dataset.i,1);render()}
+});
+$('addFixed').onclick=function(){S.fixed.push({cat:'Other fixed bill',now:'',per:'month',could:''});render()};
+$('addVar').onclick=function(){S.variable.push({cat:'Other spending',now:'',per:'month',could:''});render()};
+$('addSave').onclick=function(){S.savings.push({goal:'Emergency fund',now:'',per:'month'});render()};
+$('clear').onclick=function(){
+ $('salary').value='';$('health').value='';$('retPct').value='0';
+ S.fixed.forEach(function(r){r.now='';r.could=''});S.variable.forEach(function(r){r.now='';r.could=''});S.savings.forEach(function(r){r.now=''});
+ $('badge').style.display='none';render();
+};
+(function(){var h='';for(var p=0;p<=15;p++)h+='<option value="'+p+'"'+(p===5?' selected':'')+'>'+p+'%</option>';$('retPct').innerHTML=h})();
+var last=null;
+function calc(){
+ var g=$('guide').value.split(',').map(Number);
+ var r=LB.compute({salary:$('salary').value,freq:$('freq').value,status:$('status').value,stateRate:$('stateRate').value,retPct:$('retPct').value,healthMonthly:$('health').value,fixed:S.fixed,variable:S.variable,savings:S.savings.map(function(x){return{now:x.now,per:x.per}}),fee:200});
+ last=r;
+ var lbl={weekly:'every week',biweekly:'every 2 weeks',semimonthly:'twice a month',monthly:'once a month'}[$('freq').value];
+ $('perCheck').textContent=usd(r.perCheck);$('perCheckLbl').textContent='per paycheck, '+lbl;
+ function ln(a,b,c){return '<div class="line'+(c?' tot':'')+'"><span>'+a+'</span><span>'+b+'</span></div>'}
+ $('breakdown').innerHTML=ln('Salary',usd(r.salary))+ln('Federal income tax','−'+usd(r.fed))+ln('State income tax (est.)','−'+usd(r.state))+ln('Social Security &amp; Medicare','−'+usd(r.fica))+ln('Retirement plan','−'+usd(r.ret))+ln('Health insurance','−'+usd(r.health))+ln('Take-home per year',usd(r.takeHome),1)+ln('Take-home per month',usd(r.monthly));
+ var parts=[['Needs',r.needs,'#0f1d33'],['Wants',r.wants,'#f5b700'],['Savings',r.savings,'#0b7a52'],['Left over',Math.max(0,r.left),'#cdd5df']];
+ var tot=parts.reduce(function(a,p){return a+p[1]},0)||1;
+ $('bar').innerHTML=parts.map(function(p){return '<i style="width:'+(p[1]/tot*100)+'%;background:'+p[2]+'"></i>'}).join('');
+ $('legend').innerHTML=parts.map(function(p){return '<div class="leg"><span><span class="dot" style="background:'+p[2]+'"></span>'+p[0]+'</span><span>'+usd(p[0]==='Left over'?r.left:p[1])+' / yr</span></div>'}).join('');
+ var sm=r.left/12;var pill=$('surplus');
+ pill.textContent=sm>=0?'Surplus of '+usd(sm)+' a month':'Shortfall of '+usd(-sm)+' a month';
+ pill.className='pill'+(sm<0?' neg':'');
+ var rows=[['Needs',r.shares.needs,g[0]],['Wants',r.shares.wants,g[1]],['Savings',r.shares.savings,g[2]]];
+ $('gap').innerHTML=rows.map(function(x){var d=Math.round(x[1])-x[2];return '<tr><td>'+x[0]+'</td><td>'+Math.round(x[1])+'%</td><td>'+x[2]+'%</td><td>'+(d>0?'+':d<0?'−':'')+Math.abs(d)+' pts</td></tr>'}).join('');
+ $('fy').textContent=usd(r.found);$('fm').textContent=usd(r.foundMonthly);$('fee').textContent=usd(r.fee);$('net').textContent=usd(r.net);
+ $('payback').textContent=r.found<=0?'Enter a “Could be” amount to see your savings.':(r.payback<1?'Pays for itself in under a month.':'Pays for itself in about '+Math.ceil(r.payback)+' months.');
+ $('top').innerHTML=r.top.length?r.top.map(function(t){return '<li>'+t.cat+': '+usd(t.save)+' a year</li>'}).join(''):'<li>None yet</li>';
+}
+$('guide').onchange=calc;
+['salary','freq','status','stateRate','retPct','health'].forEach(function(id){$(id).addEventListener('change',function(){$('badge').style.display='none';calc()})});
+$('copy').onclick=function(){
+ if(!last)return;var r=last,txt='Let’s Budget summary\nMonthly take-home pay: '+usd(r.monthly)+'\nSavings found: '+usd(r.found)+' a year ('+usd(r.foundMonthly)+' a month)\nBiggest savings:\n'+r.top.map(function(t,i){return (i+1)+'. '+t.cat+': '+usd(t.save)+' a year'}).join('\n')+'\nEstimates for planning only. Not financial, tax or legal advice.';
+ var done=function(m){$('copied').textContent=m;setTimeout(function(){$('copied').textContent=''},2500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){done('Copied')},function(){done('Copy not available')});else done('Copy not available');
+};
+$('badge').style.display='inline-block';
+render();
+</script>
+</body>
+</html>

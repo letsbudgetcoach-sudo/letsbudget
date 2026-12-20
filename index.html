@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Budget | 1-on-1 budget review for $200</title>
+<meta name="description" content="A live 60-minute video call that finds the money your budget is leaking. Paycheck, fixed bills, everyday spending and a yearly savings number. $200 one time.">
+<meta property="og:title" content="Let's Budget: find the money your budget is already leaking">
+<meta property="og:description" content="1-on-1 budget review by video. $200 one time, no subscription.">
+<style>
+:root{--navy:#0f1d33;--green:#0b7a52;--gold:#f5b700;--bg:#f4f6f8;--mute:#52607a;--line:#d5dbe3;--soft:#e4f2ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--navy);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--green)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.5px;color:var(--navy);text-decoration:none}
+.logo span{color:var(--gold)}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px}
+.btn.sm{padding:9px 16px;font-size:15px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8fd3b4;outline-offset:2px}
+.eyebrow{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:36px 0 64px}
+h1{font-size:clamp(40px,6vw,66px);line-height:1;letter-spacing:-2px;margin:14px 0 20px}
+h1 mark{background:var(--gold);color:var(--navy);padding:0 8px;display:inline-block}
+.lead{font-size:19px;color:#34425c;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:26px 0 12px}
+.small{font-size:15px;color:var(--mute)}
+.paystub{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(15,29,51,.08)}
+.ph{display:flex;justify-content:space-between;font:12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;font:15px ui-monospace,Menlo,monospace;padding:3px 0;color:#34425c}
+.ln.t{border-top:2px solid var(--navy);margin-top:10px;padding-top:10px;color:var(--navy);font-weight:700;font-size:17px}
+.fnd{background:var(--soft);border-radius:10px;padding:14px 16px;margin-top:16px}
+.fnd .eyebrow{color:#0b5b3d;margin-bottom:6px}
+.fnd .ln.t{border-top:1px solid var(--green)}
+.dark{background:var(--navy);color:#fff;padding:64px 0}
+.dark .eyebrow{color:var(--gold)}
+h2{font-size:clamp(32px,4.5vw,46px);line-height:1.05;letter-spacing:-1.2px;margin:10px 0 28px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.four>div{border-top:3px solid var(--gold);padding-top:14px}
+.four .n{font:14px ui-monospace,Menlo,monospace;color:var(--gold)}
+.four h3{margin:6px 0;font-size:21px}
+.four p{margin:0;color:#c9d2e0;font-size:16px}
+.once{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px 0}
+.once ul{list-style:none;margin:0;padding:0}
+.once li{border-top:1px solid var(--line);padding:14px 0 14px 30px;position:relative}
+.once li:last-child{border-bottom:1px solid var(--line)}
+.once li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.free{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
+.free .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.free h2{margin-bottom:10px;font-size:clamp(28px,4vw,38px)}
+.free p{margin:0;max-width:560px;color:#34425c}
+.book{background:var(--soft);padding:64px 0}
+.book .w{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.book ol{padding-left:22px}
+.book li{margin-bottom:10px}
+.price{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.amt{font-size:56px;font-weight:800;letter-spacing:-2px}
+.amt small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mute);margin-left:8px}
+.price ul{padding-left:0;list-style:none;margin:14px 0 20px}
+.price li{padding:4px 0}
+.price .btn{display:block;text-align:center}
+.faq{max-width:760px;margin:0 auto;padding:64px 20px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--mute)}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:#34425c}
+footer{background:var(--navy);color:#c9d2e0;padding:34px 0;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer .logo{color:#fff}
+footer p{margin:0;max-width:520px}
+@media(max-width:860px){
+ .hero,.once,.book .w{grid-template-columns:1fr;gap:32px}
+ .four{grid-template-columns:1fr 1fr}
+ .hero{padding-bottom:40px}
+}
+@media(max-width:520px){.four{grid-template-columns:1fr}.btn.sm{padding:8px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="w">
+ <nav>
+  <a class="logo" href="#top">Let’s Budget<span>.</span></a>
+  <a class="btn sm" href="#book">Book a session · $200</a>
+ </nav>
+ <section class="hero" id="top">
+  <div>
+   <div class="eyebrow">1-on-1 budget review · live video call</div>
+   <h1>Find the money your budget is <mark>already leaking.</mark></h1>
+   <p class="lead">In one 60-minute call, we walk your paycheck from gross pay to take-home, cut your fixed bills, and trace your everyday spending. You leave knowing where the money goes and how much you can keep.</p>
+   <div class="cta">
+    <a class="btn" href="#book">Book your session · $200</a>
+    <a href="#cover">See what we cover</a>
+    <a href="calculator.html">Try the free calculator</a>
+   </div>
+   <p class="small">Goal of every session: find you more in yearly savings than the $200 it costs.</p>
+  </div>
+  <div class="paystub" aria-label="Sample paycheck breakdown">
+   <div class="ph"><span>Monthly paycheck</span><span>Sample client</span></div>
+   <div class="ln"><span>Gross pay</span><span>$6,250.00</span></div>
+   <div class="ln"><span>Federal &amp; state tax</span><span>−$1,090.00</span></div>
+   <div class="ln"><span>Social Security &amp; Medicare</span><span>−$478.13</span></div>
+   <div class="ln"><span>401(k) at 5%</span><span>−$312.50</span></div>
+   <div class="ln"><span>Health insurance</span><span>−$215.00</span></div>
+   <div class="ln t"><span>Take-home</span><span>$4,154.37</span></div>
+   <div class="fnd">
+    <div class="eyebrow">Found in the session</div>
+    <div class="ln"><span>Cell plan</span><span>$38/mo</span></div>
+    <div class="ln"><span>Car insurance</span><span>$46/mo</span></div>
+    <div class="ln"><span>Unused subscriptions</span><span>$31/mo</span></div>
+    <div class="ln t"><span>Saved per year</span><span>$1,380</span></div>
+   </div>
+   <p class="small" style="margin:14px 0 0;font-size:13px">Illustrative numbers, not a real client. Your results depend on your bills and where you live.</p>
+  </div>
+ </section>
+</div>
+
+<section class="dark" id="cover">
+ <div class="w">
+  <div class="eyebrow">What happens on the call</div>
+  <h2>Four passes<br>through your money</h2>
+  <div class="four">
+   <div><div class="n">01</div><h3>Your real paycheck</h3><p>Salary, taxes, retirement contributions and health insurance, so you know the exact amount you can spend each month.</p></div>
+   <div><div class="n">02</div><h3>Fixed bills</h3><p>Cell phone, car insurance, internet and subscriptions. We find cheaper plans, cancel what you don't use and cut the waste.</p></div>
+   <div><div class="n">03</div><h3>Variable spending</h3><p>Groceries, dining, gas, shopping. We look at what you actually spend and see where it leaks.</p></div>
+   <div><div class="n">04</div><h3>Your savings number</h3><p>You leave with a monthly plan and a clear figure for what you will save each month and each year.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="w once">
+ <div>
+  <h2>Pay once. Not every month.</h2>
+  <p class="lead">Most budgeting tools charge a subscription and leave you to figure it out alone. Here you pay $200 one time, talk to a real person, and walk away with changes already made.</p>
+ </div>
+ <ul>
+  <li>A person goes through your numbers with you, live, on video</li>
+  <li>No monthly fee and no account to set up</li>
+  <li>We switch or cancel bills during the call where we can</li>
+  <li>You never share a password or bank login</li>
+ </ul>
+</div>
+
+<section class="free">
+ <div class="w">
+  <div>
+   <div class="eyebrow" style="color:var(--green)">Free tool</div>
+   <h2>Try the budget calculator first</h2>
+   <p>Enter your pay and your bills to see your take-home pay, where your money goes and how much you could save. It takes about five minutes. Nothing you enter is sent to me.</p>
+  </div>
+  <a class="btn" href="calculator.html">Open the calculator</a>
+ </div>
+</section>
+
+<section class="book" id="book">
+ <div class="w">
+  <div>
+   <div class="eyebrow" style="color:var(--green)">How to book</div>
+   <h2>Three steps to a lower bill total</h2>
+   <ol>
+    <li>Email me and we will pick a time that works for you.</li>
+    <li>Gather your latest pay stub and two months of bank or card statements.</li>
+    <li>Join the video call and leave with your plan and savings number. Pay the $200 by Venmo after the session.</li>
+   </ol>
+  </div>
+  <div class="price">
+   <div class="eyebrow">Budget review session</div>
+   <div class="amt">$200<small>one time · 60 minutes</small></div>
+   <ul>
+    <li>Paycheck and take-home breakdown</li>
+    <li>Fixed bill review and savings plan</li>
+    <li>Variable spending review</li>
+    <li>Your monthly and yearly savings number</li>
+   </ul>
+   <a class="btn" href="mailto:letsbudget.coach@gmail.com?subject=Budget%20session%20request&body=Hi%2C%20I%27d%20like%20to%20book%20a%20budget%20session.%20These%20times%20work%20for%20me%3A%0A1.%0A2.%0A3.">Email to book your session</a>
+   <p class="small" style="margin:14px 0 0;font-size:14px">Email letsbudget.coach@gmail.com with two or three times that work for you. You pay $200 by Venmo after the session. I will send my Venmo details when we confirm your time.</p>
+  </div>
+ </div>
+</section>
+
+<section class="faq">
+ <h2>Questions</h2>
+ <details><summary>Do I need to share my bank login?</summary><p>No. You read the numbers off your own statements and screen. I never need a password, card number or account access.</p></details>
+ <details><summary>Are you a licensed financial advisor?</summary><p>No. I am not a licensed financial advisor. This is budgeting coaching for everyday bills and spending. It is not investment, tax or legal advice.</p></details>
+ <details><summary>What if I already watch my spending?</summary><p>Most savings come from bills that never get reviewed, like phone plans, insurance and old subscriptions. A second set of eyes on those is often where the surprises are.</p></details>
+ <details><summary>What should I have ready?</summary><p>Your latest pay stub, two months of bank and card statements, and your bills for phone, insurance and subscriptions.</p></details>
+ <details><summary>How do I pay?</summary><p>You pay the $200 by Venmo after your session. There is nothing to pay up front.</p></details>
+ <details><summary>Can I reschedule?</summary><p>Yes. Email me at least 24 hours before your session and we will find a new time.</p></details>
+</section>
+
+<footer>
+ <div class="w">
+  <a class="logo" href="#top">Let’s Budget<span style="color:var(--gold)">.</span></a>
+  <p>Educational budgeting help. Not financial, tax or legal advice. Savings vary by person. © 2026 Let’s Budget</p>
+ </div>
+</footer>
+</body>
+</html>
